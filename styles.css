@@ -1,0 +1,147 @@
+/* q3-article-toc/styles.css */
+
+/* Box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Basic page styles */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+  line-height: 1.5;
+  color: #111;
+  background: #fff;
+}
+
+/* Skip-link (visibly appears on keyboard focus) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  background: #222;
+  color: #fff;
+  margin: 0.5rem;
+  z-index: 1000;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* Layout container */
+.container {
+  max-width: 1100px;
+  margin: 1.25rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 1fr 300px; /* main + sidebar */
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Article styles */
+.article {
+  background: #fff;
+  padding: 1rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 8px;
+}
+.article h2, .article h3 {
+  margin: 0 0 0.5rem 0;
+}
+.article p {
+  margin: 0 0 1rem 0;
+}
+
+/* Figure */
+.article figure {
+  margin: 0 0 1rem 0;
+}
+.article img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+/* TOC / Sidebar */
+.toc {
+  background: #f9fafb;
+  padding: 0.75rem;
+  border: 1px solid rgba(0,0,0,0.04);
+  border-radius: 8px;
+  height: fit-content;
+}
+/* Sticky behaviour */
+.toc {
+  position: sticky;
+  top: 1rem; /* stays 1rem from top when scrolling */
+}
+
+/* TOC list */
+.toc h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+}
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.toc a {
+  text-decoration: none;
+  color: #0b74ff;
+  padding: 0.25rem 0.35rem;
+  display: inline-block;
+  border-radius: 6px;
+}
+.toc a:focus,
+.toc a:hover {
+  background: rgba(11,116,255,0.08);
+  outline: none;
+}
+
+/* Smooth focus outline for headings and links */
+a:focus,
+button:focus,
+.toc a:focus,
+.article h2:focus {
+  outline: 3px solid #ffd54d;
+  outline-offset: 3px;
+}
+
+/* Footer */
+footer {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #666;
+}
+
+/* Responsive behaviour: single column on small screens */
+@media (max-width: 880px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .toc {
+    position: static; /* no sticky on very small screens to avoid weirdness */
+  }
+}
+
+/* Ensure no horizontal overflow */
+body {
+  min-width: 0;
+}

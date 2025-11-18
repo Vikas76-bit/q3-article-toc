@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Q3 — Article with Sticky TOC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a class="skip-link" href="#main-article">Skip to article</a>
+
+  <header>
+    <h1>Article Layout — Sticky Table of Contents</h1>
+    <p class="lede">Demo page showing semantic article layout with a sticky right sidebar TOC.</p>
+  </header>
+
+  <main id="page-main">
+    <div class="container">
+      <!-- Main article column -->
+      <article id="main-article" class="article" aria-labelledby="article-title">
+        <h2 id="article-title">Understanding Responsive Layouts</h2>
+
+        <figure>
+          <img src="assets/hero.jpg" alt="Illustration of responsive design concept" />
+          <figcaption>Figure: Responsive layout illustration.</figcaption>
+        </figure>
+
+        <h3 id="sec-1">1. Introduction</h3>
+        <p>
+          Responsive layouts help content adapt to different screen sizes.
+          Using modern CSS we can create accessible, maintainable pages without JavaScript.
+        </p>
+
+        <h3 id="sec-2">2. CSS Grid for Two-Column Layout</h3>
+        <p>
+          CSS Grid allows us to define a main content area and a sidebar easily.
+          The sidebar can contain a TOC that remains visible while scrolling.
+        </p>
+
+        <h3 id="sec-3">3. Sticky Sidebar</h3>
+        <p>
+          <em>position: sticky</em> keeps the sidebar in view when the page scrolls,
+          until its container's boundary is reached.
+        </p>
+
+        <h3 id="sec-4">4. Accessibility Considerations</h3>
+        <p>
+          Use a skip link, proper heading structure (h2–h3), and focus-visible outlines so keyboard and screen reader users have a good experience.
+        </p>
+
+        <h3 id="sec-5">5. Conclusion</h3>
+        <p>
+          This pattern is useful for long-form content (documentation, blog posts) where users need to jump between sections quickly.
+        </p>
+      </article>
+
+      <!-- Sidebar TOC column -->
+      <nav class="toc" aria-label="Table of contents">
+        <h3>Contents</h3>
+        <ul>
+          <li><a href="#article-title">Top</a></li>
+          <li><a href="#sec-1">Introduction</a></li>
+          <li><a href="#sec-2">CSS Grid</a></li>
+          <li><a href="#sec-3">Sticky Sidebar</a></li>
+          <li><a href="#sec-4">Accessibility</a></li>
+          <li><a href="#sec-5">Conclusion</a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Vikas Babu</p>
+  </footer>
+</body>
+</html>
